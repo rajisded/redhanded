@@ -10,5 +10,4 @@ playwright-report
 test-results
 .vite
 *.tsbuildinfo
-.env
-.env.*
+config.bat
