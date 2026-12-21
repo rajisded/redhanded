@@ -114,6 +114,14 @@ The image installs Chromium and its libraries, builds the UI, and serves the API
 
 If Chromium cannot start in a locked-down sandbox, set `REDHANDED_NO_SANDBOX=1`. Root containers already pass `--no-sandbox`.
 
+## Vercel Container Images
+
+[`Dockerfile.vercel`](Dockerfile.vercel) installs Chromium, builds the UI and the API, and serves both on port 80. A project `PORT` value replaces that port. Vercel uses this file for the [Container Runtime](https://vercel.com/docs/functions/runtimes/container) even when it also detects Vite.
+
+Push the repo to a Vercel project. Give the function at least 2 GB of memory. The image runs as `node` and sets `REDHANDED_NO_SANDBOX=1`, because this runtime does not provide Chromium's sandbox. Do not set `REDHANDED_ALLOW_PRIVATE`.
+
+Finished audits stay in memory on the instance that ran them.
+
 ## Tests
 
 ```bash

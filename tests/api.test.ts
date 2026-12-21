@@ -3,6 +3,14 @@ import { buildApp } from '../src/server/app';
 import { createRateLimiter } from '../src/server/security/rateLimit';
 
 describe('scan API guards', () => {
+  it('reports health', async () => {
+    const app = await buildApp();
+    const response = await app.inject({ method: 'GET', url: '/api/health' });
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toMatchObject({ ok: true });
+    await app.close();
+  });
+
   it('rejects private and non-http targets before a browser opens', async () => {
     const app = await buildApp();
     const cases = ['http://127.0.0.1/admin', 'http://169.254.169.254/', 'file:///etc/passwd', 'http://localhost', 'http://10.0.0.8/'];

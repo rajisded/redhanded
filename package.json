@@ -9,9 +9,9 @@
     "node": ">=20"
   },
   "scripts": {
-    "dev": "playwright install chromium && concurrently -k -n web,api -c blue,red \"vite --port 5173 --host 127.0.0.1\" \"tsx watch src/server/index.ts\"",
-    "build": "vite build && esbuild src/server/index.ts --bundle --platform=node --packages=external --format=esm --outfile=dist/server.js && esbuild src/cli/batch.ts --bundle --platform=node --packages=external --format=esm --outfile=dist/batch.js",
-    "start": "node dist/server.js",
+    "dev": "node init && playwright install chromium && concurrently -k -n web,api -c blue,red \"vite --port 5173 --host 127.0.0.1\" \"tsx watch src/server/index.ts\"",
+    "build": "node init && vite build && esbuild src/server/index.ts --bundle --platform=node --packages=external --format=esm --outfile=dist/server.js && esbuild src/cli/batch.ts --bundle --platform=node --packages=external --format=esm --outfile=dist/batch.js",
+    "start": "node init && node dist/server.js",
     "typecheck": "tsc --noEmit",
     "pretest": "playwright install chromium",
     "test": "vitest run",
