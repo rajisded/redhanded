@@ -1,0 +1,3 @@
+# One public URL per line. Blank lines and # comments are ignored.
+# https://example.com
+# https://example.org

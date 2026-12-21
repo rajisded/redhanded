@@ -1,0 +1,11 @@
+node_modules
+dist
+.git
+redhanded-leaderboard.json
+redhanded-leaderboard.csv
+redhanded-leaderboard.md
+redhanded-results.json
+test-results
+playwright-report
+*.log
+.DS_Store

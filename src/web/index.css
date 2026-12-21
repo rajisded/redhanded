@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  background: #08090b;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 480px at 100% -10%, rgba(255, 51, 68, 0.16), transparent 55%),
+    radial-gradient(700px 420px at -10% 10%, rgba(142, 182, 217, 0.08), transparent 50%),
+    #08090b;
+  color: #ebe6dc;
+  font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif;
+}
+
+body::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(235, 230, 220, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(235, 230, 220, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse at 50% 0%, black, transparent 78%);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(255, 51, 68, 0.35);
+}
+
+.stamp {
+  width: 128px;
+  height: 128px;
+  border: 3px solid currentColor;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 78px;
+  line-height: 1;
+  transform: rotate(-8deg);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.rail {
+  position: relative;
+  padding-left: 18px;
+}
+
+.rail::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: rgba(235, 230, 220, 0.18);
+}
+
+.dot {
+  position: absolute;
+  left: -18px;
+  top: 8px;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+@media (max-width: 640px) {
+  .stamp {
+    width: 88px;
+    height: 88px;
+    font-size: 52px;
+  }
+}
