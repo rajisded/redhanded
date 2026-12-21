@@ -1,0 +1,29 @@
+FROM node:22-bookworm
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm ci
+
+# Chromium lives outside the app dir so the node user can execute it.
+# cap_net_bind_service lets that user listen on port 80.
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+RUN npx playwright install --with-deps chromium \
+  && chmod -R a+rX /ms-playwright \
+  && apt-get update \
+  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends libcap2-bin \
+  && setcap 'cap_net_bind_service=+ep' "$(readlink -f "$(command -v node)")" \
+  && rm -rf /var/lib/apt/lists/*
+
+COPY . .
+RUN npm run build && chown -R node:node /app
+
+USER node
+ENV NODE_ENV=production
+# Vercel routes to 80 unless the project sets PORT. A runtime PORT replaces this.
+ENV PORT=80
+# This runtime does not provide the user namespaces Chromium's sandbox needs.
+ENV REDHANDED_NO_SANDBOX=1
+EXPOSE 80
+
+CMD ["node", "dist/server.js"]
