@@ -1,0 +1,13 @@
+node_modules
+dist
+.DS_Store
+*.log
+redhanded-leaderboard.json
+redhanded-leaderboard.csv
+redhanded-leaderboard.md
+redhanded-results.json
+playwright-report
+test-results
+.vite
+*.tsbuildinfo
+config.bat
