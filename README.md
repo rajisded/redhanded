@@ -16,7 +16,7 @@ Paste a public URL. The audit returns a 0–100 score, an A–F grade, a verdict
 
 ## Why Redhanded
 
-The banner is the quiet part of the lie. A card slides up — Accept all, Reject all, manage preferences — and it looks like a choice. By then the page has often already called out: third-party trackers, pixels, and beacons, on the order of 300 milliseconds earlier. The visitor has not clicked anything. The tags were in the first HTML.
+The banner is the quiet part of the lie. A card slides up, Accept all, Reject all, manage preferences, and it looks like a choice. By then the page has often already called out: third-party trackers, pixels, and beacons, on the order of 300 milliseconds earlier. The visitor has not clicked anything. The tags were in the first HTML.
 
 Reject is supposed to be the other half of that bargain. Often it is a label. The banner leaves, and a fresh load still finds about half of those vendors running, because the script never waited for the click. It was going to fire either way.
 
@@ -35,7 +35,7 @@ Four verdicts, checked in this order. The first one that applies is the headline
 
 Each phase records:
 
-- **Cookies** in that phase's jar — name, domain, path, expiry, HttpOnly, Secure, SameSite, first-party or third-party, and whether the name matches a known tracker (`_ga`, `_fbp`, `_hj`, and the rest of the bundled list). The pre-consent jar is captured before any click. Later phases also record which cookies appeared after the click.
+- **Cookies** in that phase's jar, name, domain, path, expiry, HttpOnly, Secure, SameSite, first-party or third-party, and whether the name matches a known tracker (`_ga`, `_fbp`, `_hj`, and the rest of the bundled list). The pre-consent jar is captured before any click. Later phases also record which cookies appeared after the click.
 - **`localStorage` and `sessionStorage`** keys, with a short value preview.
 - **Requests** that match the bundled host list, plus other third-party calls. Categories: advertising, analytics, session replay, social pixels, fingerprinting services, tag managers, marketing tags, bot protection, and consent platforms. Consent hosts (OneTrust, Cookiebot, CookieYes, Didomi, and the others) are listed and not scored.
 - **Fingerprinting APIs**, hooked before page scripts run. Strong signals are canvas (`toDataURL`, `toBlob`, `getImageData`), WebGL and WebGL2 (`getParameter`, `readPixels`), audio context probes, and repeated `document.fonts.check`. Weaker signals are `navigator.deviceMemory`, `hardwareConcurrency`, and `plugins`.
@@ -77,7 +77,7 @@ flowchart TD
   score --> out["Exports: HTML, PDF, JSON, PNG"]
 ```
 
-1. The URL is parsed. Only `http` and `https` are allowed, with no embedded credentials. Decimal, hex, octal, and shortened IPv4 literals are treated as IPs, as are IPv4-mapped IPv6 addresses. Hostnames are resolved, and a private answer — including a mixed public and private set — is rejected. Loopback, link-local, and cloud-metadata hosts are blocked. The browser aborts the same class of request if a page tries to reach one later.
+1. The URL is parsed. Only `http` and `https` are allowed, with no embedded credentials. Decimal, hex, octal, and shortened IPv4 literals are treated as IPs, as are IPv4-mapped IPv6 addresses. Hostnames are resolved, and a private answer, including a mixed public and private set, is rejected. Loopback, link-local, and cloud-metadata hosts are blocked. The browser aborts the same class of request if a page tries to reach one later.
 2. Chromium opens a fresh context: incognito, locale `en-IN`, timezone `Asia/Kolkata`, viewport 1366×900, service workers blocked. An init script records fingerprinting APIs before the page's own scripts run. The page loads, the network settles for 3.2 seconds, and that capture is the pre-consent phase. Nothing is clicked. After a Reject or Accept click, it settles for another 2.4 seconds.
 3. If the banner has a Reject control, Reject is clicked in a **new** context. If it has an Accept control, Accept is clicked in another **new** context. A missing control is skipped, and the report says why.
 4. A privacy-policy link on the first page is fetched with the same address checks, redirect by redirect.
@@ -127,12 +127,12 @@ npm run batch -- urls.txt
 `urls.txt` is one URL per line. Blank lines and `#` comments are ignored. There are no other flags. The command prints progress per URL, pauses 400ms between sites, and ends with a line such as:
 
 ```text
-Scanned 12 sites — 67% tracked visitors before consent
+Scanned 12 sites, 67% tracked visitors before consent
 ```
 
 It writes three files in the current directory, ranked worst score first:
 
-- `redhanded-leaderboard.json` — summary, ranked rows, and the full scan results
+- `redhanded-leaderboard.json`, summary, ranked rows, and the full scan results
 - `redhanded-leaderboard.csv`
 - `redhanded-leaderboard.md`
 
@@ -206,7 +206,7 @@ If Chromium cannot start because the sandbox is unavailable, set `REDHANDED_NO_S
 
 **Live deployment:** [https://redhanded-ten.vercel.app](https://redhanded-ten.vercel.app)
 
-This repo also looks like a Vite app. A root `Dockerfile` alone would lose that contest: Vercel would keep the Vite preset. A file named `Dockerfile.vercel` selects the [Container Runtime](https://vercel.com/docs/functions/runtimes/container) instead, which is what this project needs — the API and Chromium have to run in one image. Push the repo to a Vercel project and that file is the one that gets built. No framework switch in the dashboard.
+This repo also looks like a Vite app. A root `Dockerfile` alone would lose that contest: Vercel would keep the Vite preset. A file named `Dockerfile.vercel` selects the [Container Runtime](https://vercel.com/docs/functions/runtimes/container) instead, which is what this project needs, the API and Chromium have to run in one image. Push the repo to a Vercel project and that file is the one that gets built. No framework switch in the dashboard.
 
 The image installs Chromium, grants the `node` user permission to bind port 80, builds the UI and the API, and serves both there. Vercel routes to port 80 unless the project sets `PORT`; a runtime `PORT` replaces the image default. The image sets `REDHANDED_NO_SANDBOX=1` because this runtime does not provide the user namespaces Chromium's sandbox needs. Do not set `REDHANDED_ALLOW_PRIVATE`.
 
